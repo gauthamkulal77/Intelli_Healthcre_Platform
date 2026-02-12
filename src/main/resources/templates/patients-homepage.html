@@ -2,466 +2,580 @@
 <html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
 <head>
     <meta charset="UTF-8">
-    <title>patients-homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - CommunityCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-
-        .container {
-
-        position: relative;
-        width: 100%;
-        font-family: Arial, Helvetica, sans-serif;
-        margin: 0 auto;
-
+        :root {
+            --primary: #0077B6;
+            --primary-dark: #023E8A;
+            --accent: #00B4D8;
+            --accent-green: #06D6A0;
+            --dark: #0A1128;
+            --dark-2: #1B2845;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-500: #64748B;
+            --gray-700: #334155;
+            --gray-900: #0F172A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            background: var(--gray-50);
         }
 
-        .image {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
-
-        .text {
-            white-space: nowrap;
-            color: white;
-
-            text-align: right;
-            position: absolute;
-            overflow: hidden;
-
-            top: 0%;
-            left: 45%;
-
-            }
-
-            body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 20px;
-            }
-
-
-        .box {
-            background-color: #4CAF50;
-            color: black;
-            padding: 20px;
-            text-align: left;
-            border-radius: 5px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-        }
-                    .container {
-                    display: flex;
-                    flex-wrap: wrap;
-                    gap: 10px;
-                }
-                .item {
-                    background-color: #f2f2f2;
-                    margin-bottom: 20px;
-                    border: 0px solid #ccc;
-                    padding: 20px;
-                    text-align: left;
-                    border-radius: 5px;
-                    width: calc(33.33% - 10px);
-                    box-sizing: border-box;
-                    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-                }
-                .button {
-          display: inline-block;
-          border-radius: 4px;
-          background-color: # F0F8FF;
-          border: none;
-          color: white;
-          text-align: center;
-          font-size: 30px;
-          padding: 4px;
-          width: 400px;
-          transition: all 0.5s;
-          cursor: pointer;
-          margin: 5px;
-        }
-
-        .button span {
-          cursor: pointer;
-          display: inline-block;
-          position: relative;
-          transition: 0.5s;
-        }
-
-        .button span:after {
-          content: '\00bb';
-          position: absolute;
-          color:black;
-          opacity: 0;
-          top: 0;
-          right: -20px;
-          transition: 0.5s;
-        }
-
-        .button:hover span {
-          padding-right: 25px;
-        }
-
-        .button:hover span:after {
-          opacity: 1;
-          right: 0;
-        }
-
-        .container-x{
-            background-color:#f4f4f4;
-            color: #ccc;
-            display: flex;
-            font-family: Arial, Helvetica, sans-serif;
-
-        }
-
-        .grid-container-x {
-
+        .nav-container {
+            max-width: 1280px;
             margin: 0 auto;
-            padding: 10px;
-            color: #040058;
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            grid-gap: 15px;
-            margin-bottom: 30px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 38px;
+            height: 38px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+        }
+        .nav-logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .nav-logo-text span { color: var(--primary); }
+        .nav-welcome {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .welcome-text {
+            font-size: 14px;
+            color: var(--gray-500);
+        }
+        .welcome-text strong {
+            color: var(--dark);
+        }
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
         }
 
-        .grid-item-x {
-            background-color: #fff;
-            padding: 20px;
-            text-align: center;
-            border-radius: 5px;
-            box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
-            font-weight: bold;
-            padding: 15px 30px;
+        /* Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            padding: 48px 24px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-banner::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0,180,216,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .hero-text h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+        .hero-text p {
+            color: rgba(255,255,255,0.6);
             font-size: 16px;
+        }
+        .hero-action {
+            display: flex;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
             border: none;
-            border-radius: 5px;
+            font-family: inherit;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(0,119,182,0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,119,182,0.45);
+        }
+        .btn-glass {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+        .btn-glass:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 32px 24px;
+        }
+
+        /* Section */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .section-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--dark);
+        }
+        .section-tag {
+            display: inline-block;
+            background: rgba(0,119,182,0.08);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Department Grid */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px;
+            margin-bottom: 48px;
+        }
+        .dept-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-100);
+            text-decoration: none;
+            color: var(--dark);
             cursor: pointer;
         }
-
-        .grid-item-x:hover {
-            background-color: #040058;
-            color: #00f7ff;
+        .dept-card:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
         }
-
-         footer {
-            background-color: #153560;
-            color: #fff;
-            padding: 40px 20px;
-        }
-
-        .footer-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 20px;
-        }
-
-        .footer-column {
-            flex: 1 1 200px;
-            margin: 10px;
-        }
-
-        .footer-column h2, .footer-column h3 {
-            font-size: 18px;
-            margin-bottom: 15px;
-        }
-
-        .footer-column p, .footer-column ul, .footer-column input, .footer-column button {
-            margin-bottom: 10px;
-        }
-
-        .footer-column ul {
-            list-style-type: none;
+        .dept-card button {
+            background: none;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
             padding: 0;
         }
-
-        .footer-column ul a {
-            margin-bottom: 5px;
-            color: #aaa;
+        .dept-emoji {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 8px;
         }
 
-        .footer-column input {
-            width: 100%;
-            padding: 10px;
-            border: none;
-            border-radius: 5px;
+        /* Lab Tests Grid */
+        .lab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
         }
-
-        .footer-column button {
-            background-color: #007bff;
-            color: white;
-            padding: 10px 15px;
+        .lab-card {
+            background: white;
+            border-radius: 14px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-100);
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .lab-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+        }
+        .lab-card button {
+            background: none;
             border: none;
-            border-radius: 5px;
+            color: inherit;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
             cursor: pointer;
+            text-align: left;
+        }
+        .lab-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+        .lab-icon.blue { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+        .lab-icon.green { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); }
+        .lab-icon.orange { background: linear-gradient(135deg, #FED7AA, #FDBA74); }
+        .lab-icon.purple { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); }
+        .lab-icon.pink { background: linear-gradient(135deg, #FCE7F3, #FBCFE8); }
+        .lab-icon.red { background: linear-gradient(135deg, #FEE2E2, #FECACA); }
+        .lab-icon.cyan { background: linear-gradient(135deg, #CFFAFE, #A5F3FC); }
+        .lab-info small {
+            color: var(--gray-500);
+            font-size: 12px;
         }
 
-        .footer-column button:hover {
-            background-color: #0056b3;
-        }
-
-        .contact-info p {
-            margin: 5px 0;
-        }
-
-        .contact-info span {
-            font-weight: bold;
-        }
-
-        a {
-            text-decoration: none;
+        /* Footer */
+        .footer {
+            background: var(--dark);
             color: white;
+            padding: 60px 24px 30px;
+        }
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-top: 12px;
+            line-height: 1.7;
+        }
+        .footer h4 {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.9);
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li { margin-bottom: 8px; }
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover { color: rgba(255,255,255,0.9); }
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 24px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+        }
+        .footer-bottom p {
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
         }
 
-        a.ex1:hover, a.ex1:active {
-            text-decoration: none;
-            font-size: large;
-            color: rgba(255, 255, 255, 0.911);
-            font-weight: bold;}
-
-            a.ex2:hover, a.ex2:active {
-            text-decoration: none;
-            color: rgba(255, 255, 255, 0.911);
-            font-weight: bold;}
-
+        @media (max-width: 768px) {
+            .hero-inner { flex-direction: column; gap: 20px; text-align: center; }
+            .hero-text h1 { font-size: 24px; }
+            .hero-action { justify-content: center; }
+            .dept-grid { grid-template-columns: repeat(3, 1fr); }
+            .lab-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
-<body style="padding:0px;
-             margin: 0 auto;">
-<header style="margin: 0;
-        padding: 0;">
-    <h1 style="color: white;
-                background: linear-gradient(90deg, #020024 30%, #00f7ff, rgb(2,0,36) 180%);
-                font-family: 'Garamond', monospace;
-                margin: 0;
-                padding: 10px;
-                text-align: left;
-                font-size: 50px;">CommunityCare Diagnostics</h1>
-</header>
-<p style="color: white;
-                background: linear-gradient(90deg, #fcfcde 30%, #00f7ff, rgb(2,0,36) 180%);
-                margin: 0;
-                color:white;
-                padding: 10px;
-                text-align: right;
-                font-size: 26px;"><strong style="padding:8px">Welcome <td th:text="${patientName}"></td></strong></p>
+<body>
 
-<div class="container" style="border:#F0F8FF">
-    <div class="overlay">
-        <div class="text">
-            <strong style="font-size: 70px; color:black">
-                <br>
-                Previous prescriptions<br>
-                at one place.
-            </strong><br>
-            <form action="#" th:action="@{/patient/prescriptions/{patientId}(patientId=${patients.patientId})}" method="GET">
-                <button class="button" style="vertical-align:middle; color:black"><span>List of prescription</span></button>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">C+</div>
+            <div class="nav-logo-text">Community<span>Care</span></div>
+        </a>
+        <div class="nav-welcome">
+            <div class="welcome-text">Welcome, <strong><span th:text="${patientName}">Patient</span></strong></div>
+            <div class="avatar">P</div>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Banner -->
+<section class="hero-banner">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <h1>Your Health Dashboard</h1>
+            <p>Book appointments, view prescriptions, and order lab tests</p>
+        </div>
+        <div class="hero-action">
+            <form action="#" th:action="@{/patient/prescriptions/{patientId}(patientId=${patients.patientId})}" method="GET" style="margin:0;">
+                <button class="btn btn-primary" type="submit">&#128203; View Prescriptions</button>
             </form>
         </div>
     </div>
-    <img style="display: block;
-                width: 100%;
-                height: 350px;
-                object-fit: cover;
-                background-color: #F0F8FF;">
+</section>
 
-</div>
+<!-- Main Content -->
+<div class="main-content">
 
-<div class="container-x">
-    <div style="background-color: #020024;
-                padding: 10px;
-                font-size: xx-large;"><h1><strong>Explore our Centres of Clinical Excellence</strong></h1></div>
-    <div class="grid-container-x">
-
-        <form action="#" th:action="@{/appointment/cardiologists}" method="GET">
-            <button class="grid-item-x">Cardiology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/neurologists}" method="GET">
-            <button class="grid-item-x">Neurology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/gastroenterologists}" method="GET">
-            <button class="grid-item-x">Gastroenterology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/orthopedics}" method="GET">
-            <button class="grid-item-x">Orthopedic</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/oncologists}" method="GET">
-            <button class="grid-item-x">Oncology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/gynecologists}" method="GET">
-            <button class="grid-item-x">Gynecology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/dermatologists}" method="GET">
-            <button class="grid-item-x">Dermatology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/ophthalmologists}" method="GET">
-            <button class="grid-item-x">Ophthalmology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/pediatricians}" method="GET">
-            <button class="grid-item-x">Pediatrics</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/endocrinologists}" method="GET">
-            <button class="grid-item-x">Endocrinology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/urologists}" method="GET">
-            <button class="grid-item-x">Urology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/nephrologists}" method="GET">
-            <button class="grid-item-x">Nephrology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/pulmonologists}" method="GET">
-            <button class="grid-item-x">Pulmonology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/rheumatologists}" method="GET">
-            <button class="grid-item-x">Rheumatology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/radiologists}" method="GET">
-            <button class="grid-item-x">Radiology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/neonatologists}" method="GET">
-            <button class="grid-item-x">Neonatology</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/psychiatrists}" method="GET">
-            <button class="grid-item-x">Psychiatry</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/dentists}" method="GET">
-            <button class="grid-item-x">Dentistry</button>
-        </form>
-
-        <form action="#" th:action="@{/appointment/ent-specialists}" method="GET">
-            <button class="grid-item-x">ENT (Ear, Nose, Throat)</button>
-        </form>
-
-
+    <!-- Departments -->
+    <div class="section-header">
+        <h2 class="section-title">Book an Appointment</h2>
+        <span class="section-tag">19 Departments</span>
     </div>
-</div>
-<br>
-<div class="container-x">
-
-    <div class="grid-container-x">
-
-        <form action="#" th:action="@{/patient/cpt}" method="GET">
-            <button class="grid-item-x">Coagulation profile test(CPT)</button>
+    <div class="dept-grid">
+        <form th:action="@{/appointment/cardiologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#10084;&#65039;</span>
+            <button type="submit">Cardiology</button>
         </form>
-
-        <form action="#" th:action="@{/patient/cbct}" method="GET">
-            <button class="grid-item-x">Complete Blood Count test(CBC)</button>
+        <form th:action="@{/appointment/neurologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129504;</span>
+            <button type="submit">Neurology</button>
         </form>
-
-        <form action="#" th:action="@{/patient/dfpt}" method="GET">
-            <button class="grid-item-x">Dengue fever panel test(DFP)</button>
+        <form th:action="@{/appointment/gastroenterologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#127981;</span>
+            <button type="submit">Gastroenterology</button>
         </form>
-
-        <form action="#" th:action="@{/patient/kft}" method="GET">
-            <button class="grid-item-x">Kidney function test(KFT)</button>
+        <form th:action="@{/appointment/orthopedics}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129516;</span>
+            <button type="submit">Orthopedics</button>
         </form>
-
-        <form action="#" th:action="@{/patient/lpt}" method="GET">
-            <button class="grid-item-x">Lipid profile test(LPT)</button>
+        <form th:action="@{/appointment/oncologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#128156;</span>
+            <button type="submit">Oncology</button>
         </form>
-
-        <form action="#" th:action="@{/patient/lft}" method="GET">
-            <button class="grid-item-x">Liver function test(LFT)</button>
+        <form th:action="@{/appointment/gynecologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129329;</span>
+            <button type="submit">Gynecology</button>
         </form>
-
-        <form action="#" th:action="@{/patient/tft}" method="GET">
-            <button class="grid-item-x">Thyroid function test(TFT)</button>
+        <form th:action="@{/appointment/dermatologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129498;</span>
+            <button type="submit">Dermatology</button>
+        </form>
+        <form th:action="@{/appointment/ophthalmologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#128065;</span>
+            <button type="submit">Ophthalmology</button>
+        </form>
+        <form th:action="@{/appointment/pediatricians}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#128118;</span>
+            <button type="submit">Pediatrics</button>
+        </form>
+        <form th:action="@{/appointment/endocrinologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#9879;&#65039;</span>
+            <button type="submit">Endocrinology</button>
+        </form>
+        <form th:action="@{/appointment/urologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129516;</span>
+            <button type="submit">Urology</button>
+        </form>
+        <form th:action="@{/appointment/nephrologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129516;</span>
+            <button type="submit">Nephrology</button>
+        </form>
+        <form th:action="@{/appointment/pulmonologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129729;</span>
+            <button type="submit">Pulmonology</button>
+        </form>
+        <form th:action="@{/appointment/rheumatologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129516;</span>
+            <button type="submit">Rheumatology</button>
+        </form>
+        <form th:action="@{/appointment/radiologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#128225;</span>
+            <button type="submit">Radiology</button>
+        </form>
+        <form th:action="@{/appointment/neonatologists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#128118;</span>
+            <button type="submit">Neonatology</button>
+        </form>
+        <form th:action="@{/appointment/psychiatrists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129504;</span>
+            <button type="submit">Psychiatry</button>
+        </form>
+        <form th:action="@{/appointment/dentists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#129463;</span>
+            <button type="submit">Dentistry</button>
+        </form>
+        <form th:action="@{/appointment/ent-specialists}" method="GET" class="dept-card">
+            <span class="dept-emoji">&#128066;</span>
+            <button type="submit">ENT</button>
         </form>
     </div>
-    <div style="background-color: #020024;
-                padding: 10px;
-                font-size: xx-large;"><h1><strong>Your health,our accurate results</strong></h1></div>
+
+    <!-- Lab Tests -->
+    <div class="section-header">
+        <h2 class="section-title">Laboratory Tests</h2>
+        <span class="section-tag">Accurate Results</span>
+    </div>
+    <div class="lab-grid">
+        <form th:action="@{/patient/cpt}" method="GET" class="lab-card">
+            <div class="lab-icon red">&#128300;</div>
+            <div class="lab-info">
+                <button type="submit">Coagulation Profile Test</button>
+                <small>CPT Panel</small>
+            </div>
+        </form>
+        <form th:action="@{/patient/cbct}" method="GET" class="lab-card">
+            <div class="lab-icon blue">&#128300;</div>
+            <div class="lab-info">
+                <button type="submit">Complete Blood Count</button>
+                <small>CBC Panel</small>
+            </div>
+        </form>
+        <form th:action="@{/patient/dfpt}" method="GET" class="lab-card">
+            <div class="lab-icon orange">&#128300;</div>
+            <div class="lab-info">
+                <button type="submit">Dengue Fever Panel</button>
+                <small>DFP Panel</small>
+            </div>
+        </form>
+        <form th:action="@{/patient/kft}" method="GET" class="lab-card">
+            <div class="lab-icon green">&#128300;</div>
+            <div class="lab-info">
+                <button type="submit">Kidney Function Test</button>
+                <small>KFT Panel</small>
+            </div>
+        </form>
+        <form th:action="@{/patient/lpt}" method="GET" class="lab-card">
+            <div class="lab-icon purple">&#128300;</div>
+            <div class="lab-info">
+                <button type="submit">Lipid Profile Test</button>
+                <small>LPT Panel</small>
+            </div>
+        </form>
+        <form th:action="@{/patient/lft}" method="GET" class="lab-card">
+            <div class="lab-icon pink">&#128300;</div>
+            <div class="lab-info">
+                <button type="submit">Liver Function Test</button>
+                <small>LFT Panel</small>
+            </div>
+        </form>
+        <form th:action="@{/patient/tft}" method="GET" class="lab-card">
+            <div class="lab-icon cyan">&#128300;</div>
+            <div class="lab-info">
+                <button type="submit">Thyroid Function Test</button>
+                <small>TFT Panel</small>
+            </div>
+        </form>
+    </div>
 </div>
-<br>
-<footer>
-    <div class="footer-container">
-        <div class="footer-column">
-            <h1 style="color: white;
-                font-family: 'Garamond', monospace;
-                margin: 0;
-                padding: 10px;
-                text-align: left;
-                font-size: 40px;">CommunityCare Diagnostics</h1>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="/" class="nav-logo" style="margin-bottom: 8px;">
+                <div class="nav-logo-icon">C+</div>
+                <div class="nav-logo-text" style="color:white;">Community<span>Care</span></div>
+            </a>
+            <p>CommunityCare Diagnostics - Your trusted partner in comprehensive healthcare and diagnostics.</p>
         </div>
-        <div class="footer-column">
-            <h2 style="font-size: 22px">Patient Care</h2><hr>
-            <ul>
-                <a class="ex1">Find A Doctor</a><br>
-                <a class="ex1">Medical Services</a><br>
-                <a class="ex1">Patient Testimonials</a><br>
-                <a class="ex1">Pay Online</a><br>
-                <a class="ex1">Apollo Surgery</a><br>
+        <div>
+            <h4>Patient Care</h4>
+            <ul class="footer-links">
+                <li><a href="#">Find a Doctor</a></li>
+                <li><a href="#">Medical Services</a></li>
+                <li><a href="#">Patient Testimonials</a></li>
+                <li><a href="#">Pay Online</a></li>
             </ul>
         </div>
-        <div class="footer-column">
-            <h2 style="font-size: 22px">Centres of Excellence</h2><hr>
-            <ul>
-                <a class="ex1"th:href="@{/receptionist/cardiologists}">Cardiologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/dermatologists}">Dermatologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/endocrinologists}">Endocrinologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/gastroenterologists}">Gastroenterologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/gynecologists}">Gynecologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/neurologists}">Neurologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/nephrologists}">Nephrologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/oncologists}">Oncologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/ophthalmologists}">Ophthalmologists</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/orthopedics}">Orthopedics</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/pediatricians}">Pediatricians</a>
-                <br>
-                <a class="ex1"th:href="@{/receptionist/urologists}">Urologists</a>
+        <div>
+            <h4>Departments</h4>
+            <ul class="footer-links">
+                <li><a href="#">Cardiology</a></li>
+                <li><a href="#">Neurology</a></li>
+                <li><a href="#">Orthopedics</a></li>
+                <li><a href="#">Pediatrics</a></li>
+                <li><a href="#">All 19 Departments</a></li>
             </ul>
         </div>
-        <div class="footer-column">
-            <h2 style="font-size: 22px">Medical Tests</h2><hr>
-            <ul>
-                <a class="ex1" th:href="@{/patient/cpt}">Coagulation profile test(CPT)</a><br>
-                <a class="ex1" th:href="@{/patient/cbct}">Complete Blood Count test(CBC)</a><br>
-                <a class="ex1" th:href="@{/patient/dfpt}">Dengue fever panel test(DFP)</a><br>
-                <a class="ex1" th:href="@{/patient/kft}">Kidney function test(KFT)</a><br>
-                <a class="ex1" th:href="@{/patient/lpt}">Lipid profile test(LPT)</a><br>
-                <a class="ex1" th:href="@{/patient/lft}">Liver function test(LFT)</a><br>
-                <a class="ex1" th:href="@{/patient/tft}">Thyroid function test(TFT)</a>
+        <div>
+            <h4>Contact Us</h4>
+            <ul class="footer-links">
+                <li><a>&#128205; Acharya College Rd, Bengaluru 560107</a></li>
+                <li><a>&#9993;&#65039; CommunityCare@gmail.com</a></li>
+                <li><a>&#128222; Emergency: 9986053116</a></li>
+                <li><a>&#128222; Help: 7892027335</a></li>
             </ul>
         </div>
-        <div class="footer-column">
-            <h2 style="font-size: 22px">Contact Us</h2><hr>
-            <ul>
-                <a class="ex2"> Acharya College Rd, Soladevanahalli, Bengaluru, Karnataka 560107 </a><br>
-                <a class="ex2"> ✉ CommunityCare@gmail.com </a><br>
-                <a class="ex2"> ☎ Emergency: 9986053116 </a><br>
-                <a class="ex2"> ☎ Help Desk: 7892027335</a><br>
-                <a class="ex2"> ☎ Enquiry: 897122787</a><br>
-                <a class="ex2"> ☎ Customer Care: 8088303449</a><br>
-            </ul>
-        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 CommunityCare Diagnostics. All rights reserved.</p>
     </div>
 </footer>
 

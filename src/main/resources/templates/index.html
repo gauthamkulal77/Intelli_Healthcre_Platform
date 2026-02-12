@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CommunityCare Diagnostics - Modern Healthcare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0077B6;
+            --primary-dark: #023E8A;
+            --primary-light: #90E0EF;
+            --accent: #00B4D8;
+            --accent-green: #06D6A0;
+            --dark: #0A1128;
+            --dark-2: #1B2845;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-100: #F1F5F9;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-500: #64748B;
+            --gray-700: #334155;
+            --gray-900: #0F172A;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 20px 40px -12px rgba(0,0,0,0.15);
+            --shadow-xl: 0 25px 50px -12px rgba(0,0,0,0.25);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-900);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--white);
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+            transition: all 0.3s ease;
+        }
+        .navbar.scrolled {
+            box-shadow: var(--shadow);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+        }
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+        }
+        .nav-logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        .nav-logo-text span {
+            color: var(--primary);
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-700);
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--gray-200);
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(0,119,182,0.05);
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            box-shadow: 0 4px 14px rgba(0,119,182,0.35);
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,119,182,0.45);
+        }
+        .btn-lg {
+            padding: 14px 32px;
+            font-size: 16px;
+            border-radius: 12px;
+        }
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        .btn-white:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #EBF8FF 0%, #F0F9FF 30%, #F8FAFC 60%, #FFF7ED 100%);
+            padding-top: 72px;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -200px;
+            right: -200px;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(0,180,216,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6,214,160,0.06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 24px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,119,182,0.08);
+            color: var(--primary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(0,119,182,0.15);
+        }
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .hero h1 {
+            font-family: 'Inter', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            color: var(--dark);
+            margin-bottom: 24px;
+            letter-spacing: -1.5px;
+        }
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-text {
+            font-size: 18px;
+            color: var(--gray-500);
+            margin-bottom: 40px;
+            max-width: 520px;
+            line-height: 1.7;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+        }
+        .hero-stat {
+            text-align: left;
+        }
+        .hero-stat-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1;
+        }
+        .hero-stat-number span {
+            color: var(--primary);
+        }
+        .hero-stat-label {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin-top: 4px;
+        }
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-card-main {
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 2;
+        }
+        .hero-card-main h3 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--dark);
+        }
+        .hero-card-main p {
+            color: var(--gray-500);
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+        .portal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+        .portal-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px 16px;
+            background: var(--gray-50);
+            border-radius: 16px;
+            text-decoration: none;
+            color: var(--dark);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .portal-item:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .portal-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        .portal-icon.patient { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+        .portal-icon.doctor { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); }
+        .portal-icon.reception { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+        .portal-icon.lab { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); }
+        .portal-item span {
+            font-weight: 600;
+            font-size: 13px;
+        }
+        .float-card {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 16px 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 3;
+            animation: float 6s ease-in-out infinite;
+        }
+        .float-card-1 {
+            top: 20px;
+            right: -20px;
+            animation-delay: 0s;
+        }
+        .float-card-2 {
+            bottom: 40px;
+            left: -30px;
+            animation-delay: 3s;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-card-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .float-card-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .float-card-dot.green { background: var(--accent-green); }
+        .float-card-dot.blue { background: var(--accent); }
+        .float-card-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        .float-card-sub {
+            font-size: 11px;
+            color: var(--gray-500);
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            padding: 100px 24px;
+            background: var(--white);
+        }
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+        .section-tag {
+            display: inline-block;
+            background: rgba(0,119,182,0.08);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--gray-500);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .service-card {
+            background: var(--gray-50);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.4s ease;
+            border: 1px solid var(--gray-100);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .service-card:hover {
+            background: white;
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: transparent;
+        }
+        .service-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        .service-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        .service-card p {
+            font-size: 14px;
+            color: var(--gray-500);
+            line-height: 1.6;
+        }
+        .si-blue { background: linear-gradient(135deg, #DBEAFE, #BFDBFE); }
+        .si-green { background: linear-gradient(135deg, #D1FAE5, #A7F3D0); }
+        .si-orange { background: linear-gradient(135deg, #FED7AA, #FDBA74); }
+        .si-purple { background: linear-gradient(135deg, #EDE9FE, #DDD6FE); }
+        .si-pink { background: linear-gradient(135deg, #FCE7F3, #FBCFE8); }
+        .si-cyan { background: linear-gradient(135deg, #CFFAFE, #A5F3FC); }
+        .si-red { background: linear-gradient(135deg, #FEE2E2, #FECACA); }
+        .si-yellow { background: linear-gradient(135deg, #FEF3C7, #FDE68A); }
+        .si-teal { background: linear-gradient(135deg, #CCFBF1, #99F6E4); }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-us {
+            padding: 100px 24px;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-2) 100%);
+            color: white;
+        }
+        .why-us .section-tag {
+            background: rgba(255,255,255,0.1);
+            color: var(--primary-light);
+        }
+        .why-us .section-title {
+            color: white;
+        }
+        .why-us .section-subtitle {
+            color: rgba(255,255,255,0.6);
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .why-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: var(--radius);
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .why-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-4px);
+        }
+        .why-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+        .why-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .why-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        /* ===== DEPARTMENTS ===== */
+        .departments {
+            padding: 100px 24px;
+            background: var(--gray-50);
+        }
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+        .dept-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-100);
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .dept-card:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .dept-emoji {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            padding: 100px 24px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 120%;
+            height: 200%;
+            background: radial-gradient(ellipse, rgba(255,255,255,0.1) 0%, transparent 70%);
+        }
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+        .cta h2 {
+            font-size: 44px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+        .cta p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 24px 40px;
+        }
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+        .footer-brand p {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            margin-top: 16px;
+            line-height: 1.7;
+        }
+        .footer h4 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255,255,255,0.9);
+        }
+        .footer-links {
+            list-style: none;
+        }
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        .footer-links a {
+            color: rgba(255,255,255,0.5);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .footer-bottom p {
+            color: rgba(255,255,255,0.4);
+            font-size: 13px;
+        }
+
+        /* ===== MOBILE MENU ===== */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+        }
+        .mobile-toggle span {
+            display: block;
+            width: 24px;
+            height: 2px;
+            background: var(--dark);
+            margin: 5px 0;
+            transition: all 0.3s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 42px; }
+            .hero-container { gap: 40px; }
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+            .why-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .hero-container {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+            .hero h1 { font-size: 36px; }
+            .hero-visual { display: none; }
+            .hero-stats { gap: 24px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .why-grid { grid-template-columns: 1fr; }
+            .cta h2 { font-size: 32px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+            .dept-grid { grid-template-columns: repeat(2, 1fr); }
+            .cta-buttons { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <a href="/" class="nav-logo">
+            <div class="nav-logo-icon">C+</div>
+            <div class="nav-logo-text">Community<span>Care</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <a th:href="@{/patient/login}" class="btn btn-outline">Sign In</a>
+            <a href="/oauth2/authorization/google" class="btn btn-outline" style="gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>Google</a>
+            <a th:href="@{/patient/account-creation}" class="btn btn-primary">Get Started</a>
+        </div>
+        <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-content">
+            <div class="hero-badge">Available 24/7 for Emergencies</div>
+            <h1>
+                Your Health Is Our<br>
+                <span class="highlight">Top Priority</span>
+            </h1>
+            <p class="hero-text">
+                Experience world-class healthcare with our team of expert doctors,
+                advanced diagnostics, and compassionate care. Book appointments,
+                access medical records, and manage your health journey seamlessly.
+            </p>
+            <div class="hero-buttons">
+                <a th:href="@{/patient/account-creation}" class="btn btn-primary btn-lg">
+                    Book Appointment &rarr;
+                </a>
+                <a href="#departments" class="btn btn-outline btn-lg">
+                    Our Departments
+                </a>
+            </div>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-number">50<span>+</span></div>
+                    <div class="hero-stat-label">Expert Doctors</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">19</div>
+                    <div class="hero-stat-label">Specializations</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-number">10k<span>+</span></div>
+                    <div class="hero-stat-label">Happy Patients</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card-main">
+                <h3>Quick Access Portal</h3>
+                <p>Choose your role to get started</p>
+                <div class="portal-grid">
+                    <a th:href="@{/patient/login}" class="portal-item">
+                        <div class="portal-icon patient">&#128100;</div>
+                        <span>Patient</span>
+                    </a>
+                    <a th:href="@{/doctor/login}" class="portal-item">
+                        <div class="portal-icon doctor">&#129657;</div>
+                        <span>Doctor</span>
+                    </a>
+                    <a th:href="@{/receptionist/login}" class="portal-item">
+                        <div class="portal-icon reception">&#128187;</div>
+                        <span>Front Desk</span>
+                    </a>
+                    <a th:href="@{/laboratory/login}" class="portal-item">
+                        <div class="portal-icon lab">&#128300;</div>
+                        <span>Laboratory</span>
+                    </a>
+                </div>
+            </div>
+            <div class="float-card float-card-1">
+                <div class="float-card-content">
+                    <div class="float-card-dot green"></div>
+                    <div>
+                        <div class="float-card-text">Online Booking</div>
+                        <div class="float-card-sub">Available Now</div>
+                    </div>
+                </div>
+            </div>
+            <div class="float-card float-card-2">
+                <div class="float-card-content">
+                    <div class="float-card-dot blue"></div>
+                    <div>
+                        <div class="float-card-text">Lab Results</div>
+                        <div class="float-card-sub">Download Reports</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section class="services" id="services">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag">Our Services</div>
+            <h2 class="section-title">Comprehensive Healthcare Solutions</h2>
+            <p class="section-subtitle">From diagnostics to treatment, we provide end-to-end care for you and your family</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon si-blue">&#128153;</div>
+                <h3>Cardiology</h3>
+                <p>Expert heart care with state-of-the-art cardiac diagnostics and treatments by leading cardiologists.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-green">&#129504;</div>
+                <h3>Neurology</h3>
+                <p>Comprehensive brain and nervous system care with advanced imaging and neurological assessments.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-orange">&#129516;</div>
+                <h3>Orthopedics</h3>
+                <p>Complete bone, joint and muscle care from sports injuries to joint replacements.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-purple">&#128300;</div>
+                <h3>Laboratory Tests</h3>
+                <p>Accurate diagnostic testing including CBC, Kidney, Liver, Thyroid panels, Lipid profiles and more.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-pink">&#128118;</div>
+                <h3>Pediatrics</h3>
+                <p>Gentle and specialized medical care for infants, children, and adolescents.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-cyan">&#128137;</div>
+                <h3>Dental Care</h3>
+                <p>Complete oral health services from routine checkups to advanced dental procedures.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-red">&#127973;</div>
+                <h3>Emergency Care</h3>
+                <p>Round-the-clock emergency medical services with rapid response and critical care.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-yellow">&#128138;</div>
+                <h3>Pharmacy</h3>
+                <p>In-house pharmacy with prescription management and AI-powered medicine information.</p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon si-teal">&#128203;</div>
+                <h3>Medical Records</h3>
+                <p>Digital health records, prescription history, and lab reports accessible anytime.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== DEPARTMENTS ===== -->
+<section class="departments" id="departments">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag">Specializations</div>
+            <h2 class="section-title">Centres of Clinical Excellence</h2>
+            <p class="section-subtitle">19 specialized departments with experienced consultants</p>
+        </div>
+        <div class="dept-grid">
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#10084;&#65039;</span>Cardiology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129504;</span>Neurology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129516;</span>Orthopedics</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#127981;</span>Gastroenterology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#128156;</span>Oncology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129329;</span>Gynecology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129498;</span>Dermatology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#128065;</span>Ophthalmology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#128118;</span>Pediatrics</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#9879;&#65039;</span>Endocrinology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129516;</span>Urology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129516;</span>Nephrology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129729;</span>Pulmonology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129516;</span>Rheumatology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#128225;</span>Radiology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#128118;</span>Neonatology</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129504;</span>Psychiatry</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#129463;</span>Dentistry</a>
+            <a th:href="@{/patient/login}" class="dept-card"><span class="dept-emoji">&#128066;</span>ENT</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== WHY US ===== -->
+<section class="why-us" id="why-us">
+    <div class="section-container">
+        <div class="section-header">
+            <div class="section-tag">Why CommunityCare</div>
+            <h2 class="section-title">Healthcare You Can Trust</h2>
+            <p class="section-subtitle">What makes us the preferred choice for thousands of patients</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-card">
+                <div class="why-icon">&#129657;</div>
+                <h3>Expert Doctors</h3>
+                <p>Board-certified specialists with decades of combined experience across 19 departments.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128300;</div>
+                <h3>Advanced Diagnostics</h3>
+                <p>7 comprehensive lab test panels with accurate results and downloadable PDF reports.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128241;</div>
+                <h3>Digital First</h3>
+                <p>Online appointments, digital prescriptions, and instant access to your medical records.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">&#128154;</div>
+                <h3>Compassionate Care</h3>
+                <p>Patient-centered approach with personalized treatment plans and continuous support.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+    <div class="section-container cta-content">
+        <h2>Ready to Take Control<br>of Your Health?</h2>
+        <p>Join thousands of patients who trust CommunityCare for their healthcare needs. Book your appointment today.</p>
+        <div class="cta-buttons">
+            <a th:href="@{/patient/account-creation}" class="btn btn-white btn-lg">Create Patient Account</a>
+            <a th:href="@{/patient/login}" class="btn btn-outline btn-lg" style="color:white;border-color:rgba(255,255,255,0.3);">Sign In &rarr;</a>
+        </div>
+    </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="contact">
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="/" class="nav-logo" style="margin-bottom:12px;">
+                <div class="nav-logo-icon">C+</div>
+                <div class="nav-logo-text" style="color:white;">Community<span>Care</span></div>
+            </a>
+            <p>CommunityCare Diagnostics is a modern healthcare platform providing comprehensive medical services, advanced diagnostics, and compassionate patient care.</p>
+        </div>
+        <div>
+            <h4>Quick Links</h4>
+            <ul class="footer-links">
+                <li><a th:href="@{/patient/login}">Patient Portal</a></li>
+                <li><a th:href="@{/doctor/login}">Doctor Portal</a></li>
+                <li><a th:href="@{/receptionist/login}">Front Desk</a></li>
+                <li><a th:href="@{/laboratory/login}">Laboratory</a></li>
+                <li><a th:href="@{/patient/account-creation}">Register</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Departments</h4>
+            <ul class="footer-links">
+                <li><a href="#departments">Cardiology</a></li>
+                <li><a href="#departments">Neurology</a></li>
+                <li><a href="#departments">Orthopedics</a></li>
+                <li><a href="#departments">Pediatrics</a></li>
+                <li><a href="#departments">All 19 Departments</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Contact Us</h4>
+            <ul class="footer-links">
+                <li><a>&#128205; Acharya College Rd, Soladevanahalli, Bengaluru 560107</a></li>
+                <li><a>&#9993;&#65039; CommunityCare@gmail.com</a></li>
+                <li><a>&#128222; Emergency: 9986053116</a></li>
+                <li><a>&#128222; Help Desk: 7892027335</a></li>
+                <li><a>&#128222; Enquiry: 8971227877</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 CommunityCare Diagnostics. All rights reserved.</p>
+        <p>Built with &#10084;&#65039; for better healthcare</p>
+    </div>
+</footer>
+
+<script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+        const navbar = document.getElementById('navbar');
+        if (window.scrollY > 20) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+
