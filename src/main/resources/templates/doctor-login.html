@@ -3,213 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Doctor login</title>
+    <title>Doctor Login - CommunityCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
+        :root {
+            --primary: #0077B6;
+            --accent: #00B4D8;
+            --accent-green: #06D6A0;
+            --dark: #0A1128;
+            --white: #FFFFFF;
+            --gray-50: #F8FAFC;
+            --gray-200: #E2E8F0;
+            --gray-500: #64748B;
+            --gray-700: #334155;
+            --gray-900: #0F172A;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(to right, #fff8b1, #e6eff5);
-            height: 100vh;
-            margin: 0;
+            font-family: 'Inter', -apple-system, sans-serif;
+            min-height: 100vh;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            animation: backgroundAnimation 30s ease-in-out infinite;
+            background: linear-gradient(135deg, #F0FDF4 0%, #F8FAFC 50%, #ECFDF5 100%);
         }
-        a:hover {
-            color: #020024;
-            transform: scale(1.05);
-        }
-
-        @keyframes backgroundAnimation {
-            0% { background: linear-gradient(to right, #74ebd5, #ACB6E5); }
-            50% { background: linear-gradient(to right, #ACB6E5, #74ebd5); }
-            100% { background: linear-gradient(to right, #74ebd5, #ACB6E5); }
-        }
-
-        .container {
-            display: flex;
-            width: 100%;
-            max-width: 1200px;
-            background-color: white;
-            border-radius: 0px 0px 15px 15px;
-            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
-
-        .left-side {
-            background: linear-gradient(120deg, #fefae0, #e5e5e5);
-            padding: 40px;
-            width: 65%;
-            color: white;
+        .left-panel {
+            width: 55%;
+            background: linear-gradient(135deg, #064E3B 0%, #065F46 50%, #047857 100%);
             display: flex;
             flex-direction: column;
             justify-content: center;
-
+            padding: 80px;
             position: relative;
             overflow: hidden;
         }
-
-        .left-side h2 {
-            font-size: 2em;
-            margin-bottom: 20px;
-            animation: fadeInText 1.5s ease-in;
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(6,214,160,0.2) 0%, transparent 70%);
+            border-radius: 50%;
         }
-
-        .left-side h1 {
-            font-size: 1.2em;
-            animation: fadeInText 2s ease-in;
-        }
-
-        @keyframes fadeInText {
-            from { opacity: 0; transform: translateX(40px); }
-            to { opacity: 1; transform: translateX(0px); }
-        }
-
-        .right-side {
-            padding: 40px;
-            width: 50%;
+        .left-content { position: relative; z-index: 1; }
+        .brand {
             display: flex;
-            flex-direction: column;
-            justify-content: center;
-            animation: fadeInForm 1s ease-in;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 60px;
+            text-decoration: none;
         }
-
-        @keyframes fadeInForm {
-            from { opacity: 0; transform: translateY(50px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-        }
-
-        h3 {
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--accent-green), #34D399);
+            border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 20px;
-            font-size: 1.5em;
-            color: #333;
-        }
-
-        h3 img {
-            margin-right: 10px; /* Adjust spacing between image and text */
-            width: 40px; /* Adjust image size */
-            height: 40px;
-        }
-
-        .textbox {
-            margin-bottom: 20px;
-            animation: inputFocusEffect 0.5s ease forwards;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            box-sizing: border-box;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 1em;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #74ebd5;
-            transform: scale(1.05);
-            box-shadow: 0px 0px 10px rgba(116, 235, 213, 0.5);
-        }
-
-        @keyframes inputFocusEffect {
-            0% { transform: translateY(-20px); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        button {
-            padding: 10px;
-            background-color: #2acbd0;
-            border: none;
-            border-radius: 5px;
             color: white;
-            font-size: 1.2em;
+            font-size: 20px;
+            font-weight: 800;
+        }
+        .brand-text { font-size: 22px; font-weight: 700; color: white; }
+        .brand-text span { color: #34D399; }
+        .left-panel h1 {
+            font-size: 44px;
+            font-weight: 800;
+            color: white;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .highlight {
+            background: linear-gradient(135deg, #34D399, #A7F3D0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .left-panel p {
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 420px;
+            margin-bottom: 40px;
+        }
+        .features { display: flex; flex-direction: column; gap: 16px; }
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255,255,255,0.7);
+            font-size: 14px;
+        }
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34D399;
+            flex-shrink: 0;
+        }
+        .right-panel {
+            width: 45%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .login-card { width: 100%; max-width: 420px; }
+        .login-card h2 { font-size: 28px; font-weight: 800; color: var(--dark); margin-bottom: 8px; }
+        .login-card .subtitle { color: var(--gray-500); font-size: 15px; margin-bottom: 36px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; color: var(--gray-700); margin-bottom: 8px; }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            font-size: 15px;
+            font-family: inherit;
+            color: var(--gray-900);
+            background: var(--white);
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        .form-group input:focus {
+            border-color: #059669;
+            box-shadow: 0 0 0 4px rgba(5,150,105,0.1);
+        }
+        .form-group input::placeholder { color: var(--gray-500); }
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #059669, #34D399);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
             cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.3s ease;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(5,150,105,0.35);
+            margin-top: 8px;
         }
-
-        button:hover {
-            background-color: #020024;
-            transform: scale(1.05);
+        .btn-login:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(5,150,105,0.45); }
+        .btn-login:active { transform: translateY(0); }
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--gray-500);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 32px;
+            transition: color 0.2s;
         }
-
-
-        button:active {
-            transform: scale(0.98);
+        .back-home:hover { color: #059669; }
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(5,150,105,0.08);
+            color: #059669;
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
         }
-
-        @media (max-width: 768px) {
-            .container {
-                flex-direction: column;
-            }
-
-            .left-side, .right-side {
-                width: 100%;
-                padding: 20px;
-            }
-
-            .left-side h2 {
-                font-size: 1.5em;
-            }
-
-            .left-side p {
-                font-size: 1em;
-            }
+        @media (max-width: 900px) {
+            body { flex-direction: column; }
+            .left-panel { width: 100%; padding: 40px 24px; }
+            .left-panel h1 { font-size: 32px; }
+            .right-panel { width: 100%; padding: 40px 24px; }
         }
     </style>
 </head>
 <body>
-<div>
-    <div style="border-radius:15px 15px 15px 15px">
-        <header style="margin: 0;
-        padding: 0;">
-            <h1 style="color: white;
-                background: linear-gradient(90deg, #020024 30%, #00f7ff, rgb(2,0,36) 180%);
-                font-family: 'Garamond', monospace;
-                margin: 0;
-                padding: 10px;
-                border-radius:10px 10px 0px 0px;
-                text-align: left;
-                font-size: 40px;">CommunityCare Diagnostics</h1>
-        </header>
-    </div>
-    <div class="container">
 
-        <!-- Left side with healthcare-related content -->
-
-
-        <div class="left-side" style="padding=1px;background:background: linear-gradient(120deg, #fefae0, #e5e5e5);">
-            <h1 style="font-size: 50px;color:#020024"><strong><i>Better Medicine Makes a Better World!</i></strong></h1>
-        </div>
-
-        <!-- Right side with login form -->
-        <div class="right-side">
-            <form th:action="@{/doctor/login-validation}" th:object="${doctor}" method="POST">
-                <h3>
-                    Doctor Login
-                </h3>
-                <div class="textbox">
-                    <input type="number" th:field="*{doctorId}"
-                           placeholder="Doctor Id" class="form-control mb-4 col-4" required>
-                    <br>
-                    <input type="password" th:field="*{password}"
-                           placeholder="Password" class="form-control mb-4 col-4" required>
-                </div>
-                <button type="submit" class="btn btn-info col-2">Login</button>
-            </form>
-
+<div class="left-panel">
+    <div class="left-content">
+        <a href="/" class="brand">
+            <div class="brand-icon">C+</div>
+            <div class="brand-text">Community<span>Care</span></div>
+        </a>
+        <h1>Better Medicine<br>Makes a <span class="highlight">Better World</span></h1>
+        <p>Access your patient lists, write prescriptions, manage appointments, and deliver exceptional care through our digital platform.</p>
+        <div class="features">
+            <div class="feature-item"><div class="feature-dot"></div>Manage patient appointments</div>
+            <div class="feature-item"><div class="feature-dot"></div>Write & send digital prescriptions</div>
+            <div class="feature-item"><div class="feature-dot"></div>Access patient medical records</div>
+            <div class="feature-item"><div class="feature-dot"></div>Email prescriptions to patients</div>
         </div>
     </div>
 </div>
+
+<div class="right-panel">
+    <div class="login-card">
+        <a th:href="@{/}" class="back-home">&larr; Back to Home</a>
+        <div class="role-badge">&#129657; Doctor Portal</div>
+        <h2>Doctor Login</h2>
+        <p class="subtitle">Sign in to manage your practice</p>
+        <form th:action="@{/doctor/login-validation}" th:object="${doctor}" method="POST">
+            <div class="form-group">
+                <label>Doctor ID</label>
+                <input type="number" th:field="*{doctorId}" placeholder="Enter your Doctor ID" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" th:field="*{password}" placeholder="Enter your password" required>
+            </div>
+            <button type="submit" class="btn-login">Sign In &rarr;</button>
+        </form>
+    </div>
+</div>
+
 </body>
 </html>

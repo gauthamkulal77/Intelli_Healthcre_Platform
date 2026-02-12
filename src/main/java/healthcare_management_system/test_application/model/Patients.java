@@ -31,6 +31,9 @@ public class Patients {
     @Column(nullable = false)
     private @Getter @Setter int otp;
 
+    @Column
+    private @Getter @Setter String googleEmail;
+
     public int getPatientId() {
         return patientId;
     }
@@ -109,5 +112,13 @@ public class Patients {
 
     public void setOtp(int otp) {
         this.otp = otp;
+    }
+
+    public String getGoogleEmail() {
+        return googleEmail;
+    }
+
+    public void setGoogleEmail(String googleEmail) {
+        this.googleEmail = googleEmail;
     }
 }

@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 
-@Controller
-@RequestMapping("/ai")
+// @Controller  // TODO: Re-enable when Ollama is set up
+// @RequestMapping("/ai")
 public class AIController {
 
     @Autowired

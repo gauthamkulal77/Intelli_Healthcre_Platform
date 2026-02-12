@@ -14,7 +14,7 @@ import org.springframework.util.MimeTypeUtils;
 import java.io.IOException;
 import java.util.List;
 
-@Service
+// @Service  // TODO: Re-enable when Ollama is set up
 public class AIService {
 
     @Autowired
