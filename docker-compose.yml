@@ -1,0 +1,60 @@
+services:
+
+  # ── MySQL 8 Database ───────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: healthcare-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-healthcare_system}
+    ports:
+      - "${DB_EXTERNAL_PORT:-3307}:3306"   # Host 3307 → Container 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - healthcare-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ── Spring Boot Application ────────────────────────────
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: healthcare-app
+    restart: unless-stopped
+    ports:
+      - "9091:9090"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - healthcare-net
+    environment:
+      # ── Database (points to the "db" service inside Docker network) ──
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-healthcare_system}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-rootpassword}
+
+      # ── Mail (override in .env with your Gmail App Password) ──
+      SPRING_MAIL_USERNAME: ${MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+
+      # ── Google OAuth2 (override in .env with your credentials) ──
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SPRING_SECURITY_OAUTH2_CLIENT_REGISTRATION_GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+
+      # ── Ollama AI (disabled by default; uses host Ollama if running) ──
+      SPRING_AI_OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+
+networks:
+  healthcare-net:
+    driver: bridge
+
+volumes:
+  mysql_data:

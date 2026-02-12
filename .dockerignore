@@ -1,0 +1,45 @@
+# Build output
+target/
+
+# IDE files
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# Docker files (not needed inside the build context)
+Dockerfile
+docker-compose.yml
+.dockerignore
+.env
+.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Docs
+README.md
+HELP.md
+LICENSE
+*.md
+
+# Logs
+*.log
+
+# Misc
+*.zip
+*.tar.gz
